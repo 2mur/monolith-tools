@@ -1,0 +1,14 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+.firebase/
+*.log
+npm-debug.log*
+
+# Local Snapshots & OS Files
+*.mhtml
+.DS_Store
+Thumbs.db
+.env
+.env.local
+.env.*.local

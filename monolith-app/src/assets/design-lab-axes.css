@@ -1,0 +1,2483 @@
+/* ==========================================================================
+   MONOLITH DESIGN LAB — FULL 9-WAY IDENTITY, LAYOUT, BG, FONT & BOX ENGINE
+   Shared across Monolith Constructions (monolith-app) & Monolith Tools
+   Groups in each category:
+     [1-5] Core Brutalist / X-Core
+     [6-7] Urban / Street / Industrial
+     [8-9] Homey / Cozy / Family Construction (zero tech-bro feel)
+   ========================================================================== */
+
+/* ==========================================================================
+   1. EXTRA THEMES (+2 URBAN/STREET/INDUSTRIAL, +2 HOMEY/COZY/FAMILY)
+   ========================================================================== */
+
+/* 06 STREET ASPHALT — Wet street concrete, stencil hazard yellow, chalk white */
+:root[data-theme='street-asphalt'] {
+  --bg-concrete: #1a1c1e;
+  --bg-concrete-2: #121416;
+  --sidebar-bg: #141618;
+  --surface-slab: #222528;
+  --surface-slab-strong: #1c1f22;
+  --surface-chrome: linear-gradient(180deg, #272b2f 0%, #1c1f22 100%);
+  --surface-input: #111315;
+  --surface-dark-bar: #0c0d0f;
+  --surface-solid: #1e2124;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #a1a8b0;
+  --text-on-accent: #111315;
+  --text-on-dark: #f8fafc;
+
+  --border-hard: #facc15;
+  --border-subtle: rgba(248, 250, 252, 0.18);
+  --grid-line: rgba(250, 204, 21, 0.085);
+
+  --accent-primary: #facc15;
+  --accent-secondary: #f97316;
+  --accent-glow: rgba(250, 204, 21, 0.28);
+  --accent-soft: rgba(250, 204, 21, 0.14);
+  --badge-bg: #facc15;
+  --badge-text: #111315;
+
+  --poly-hi: #f8fafc;
+  --poly-mid: #64748b;
+  --poly-lo: #334155;
+  --poly-deep: #141618;
+  --poly-stroke: #facc15;
+
+  --shadow-brutal: 7px 7px 0 #090a0c;
+  --shadow-specular: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --noise-opacity: 0.34;
+  --scanline-opacity: 0;
+  --uv-ambient: radial-gradient(circle at 20% 0%, rgba(250, 204, 21, 0.08), transparent 52%);
+  --map-tile-filter: grayscale(100%) invert(100%) contrast(1.22) brightness(0.76);
+}
+
+/* 07 IRON FOUNDRY — Weathered Corten steel, Montreal red-brick slag, galvanized zinc */
+:root[data-theme='rust-foundry'] {
+  --bg-concrete: #1c1614;
+  --bg-concrete-2: #120e0d;
+  --sidebar-bg: #16110f;
+  --surface-slab: #251d1a;
+  --surface-slab-strong: #1e1715;
+  --surface-chrome: linear-gradient(155deg, #2d2320 0%, #1c1513 100%);
+  --surface-input: #130e0c;
+  --surface-dark-bar: #0e0a09;
+  --surface-solid: #211917;
+
+  --text-primary: #f4ece6;
+  --text-secondary: #b5a398;
+  --text-on-accent: #140d0b;
+  --text-on-dark: #f4ece6;
+
+  --border-hard: #d9532f;
+  --border-subtle: rgba(217, 166, 140, 0.24);
+  --grid-line: rgba(217, 83, 47, 0.11);
+
+  --accent-primary: #e05a32;
+  --accent-secondary: #d4a373;
+  --accent-glow: rgba(224, 90, 50, 0.32);
+  --accent-soft: rgba(224, 90, 50, 0.15);
+  --badge-bg: #e05a32;
+  --badge-text: #140d0b;
+
+  --poly-hi: #e7ddd6;
+  --poly-mid: #9c7a6b;
+  --poly-lo: #573d33;
+  --poly-deep: #241815;
+  --poly-stroke: #e05a32;
+
+  --shadow-brutal: 7px 7px 0 #0a0706;
+  --shadow-specular: inset 0 1px 0 rgba(244, 236, 230, 0.1);
+  --noise-opacity: 0.32;
+  --scanline-opacity: 0;
+  --uv-ambient: radial-gradient(circle at 80% 10%, rgba(224, 90, 50, 0.14), transparent 55%);
+  --map-tile-filter: sepia(35%) invert(95%) hue-rotate(175deg) contrast(1.1) brightness(0.76);
+}
+
+/* 08 TIMBER HEARTH — Cozy warm cream plaster, walnut ink, heritage brick & cedar pine */
+:root[data-theme='timber-hearth'] {
+  --bg-concrete: #f3ece2;
+  --bg-concrete-2: #e8ddd0;
+  --sidebar-bg: #efe6d9;
+  --surface-slab: #fbf8f3;
+  --surface-slab-strong: #ffffff;
+  --surface-chrome: linear-gradient(180deg, #ffffff 0%, #f7f1e7 100%);
+  --surface-input: #ffffff;
+  --surface-dark-bar: #2c211b;
+  --surface-solid: #fbf8f3;
+
+  --text-primary: #2b1f18;
+  --text-secondary: #685549;
+  --text-on-accent: #ffffff;
+  --text-on-dark: #f7efe5;
+
+  --border-hard: #594335;
+  --border-subtle: rgba(89, 67, 53, 0.22);
+  --grid-line: rgba(89, 67, 53, 0.08);
+
+  --accent-primary: #b45309;
+  --accent-secondary: #2e5b47;
+  --accent-glow: rgba(180, 83, 9, 0.22);
+  --accent-soft: rgba(180, 83, 9, 0.1);
+  --badge-bg: #2e5b47;
+  --badge-text: #fdfaf5;
+
+  --poly-hi: #f5e6d3;
+  --poly-mid: #c8a27c;
+  --poly-lo: #7c5840;
+  --poly-deep: #3d2a1f;
+  --poly-stroke: #3d2a1f;
+
+  --shadow-brutal: 5px 5px 0 rgba(61, 42, 31, 0.16);
+  --shadow-specular: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --noise-opacity: 0.12;
+  --scanline-opacity: 0;
+  --uv-ambient: radial-gradient(circle at 20% 0%, rgba(255, 248, 235, 0.7), transparent 60%);
+  --map-tile-filter: sepia(18%) saturate(0.85) contrast(1.02);
+}
+
+/* 09 MONTREAL LIMESTONE — Heritage greystone, warm linen, verdigris copper & brass */
+:root[data-theme='montreal-stone'] {
+  --bg-concrete: #eae6dd;
+  --bg-concrete-2: #ddd8cc;
+  --sidebar-bg: #e5e0d5;
+  --surface-slab: #f7f5f0;
+  --surface-slab-strong: #fcfbf8;
+  --surface-chrome: linear-gradient(180deg, #fcfbf8 0%, #f1ede4 100%);
+  --surface-input: #ffffff;
+  --surface-dark-bar: #1f272b;
+  --surface-solid: #f7f5f0;
+
+  --text-primary: #1d262b;
+  --text-secondary: #546168;
+  --text-on-accent: #ffffff;
+  --text-on-dark: #f2efe8;
+
+  --border-hard: #33434a;
+  --border-subtle: rgba(51, 67, 74, 0.2);
+  --grid-line: rgba(51, 67, 74, 0.08);
+
+  --accent-primary: #2a6f5e;
+  --accent-secondary: #b07d2b;
+  --accent-glow: rgba(42, 111, 94, 0.22);
+  --accent-soft: rgba(42, 111, 94, 0.11);
+  --badge-bg: #2a6f5e;
+  --badge-text: #ffffff;
+
+  --poly-hi: #f2eee6;
+  --poly-mid: #aeb7b5;
+  --poly-lo: #607075;
+  --poly-deep: #253238;
+  --poly-stroke: #1d262b;
+
+  --shadow-brutal: 5px 5px 0 rgba(29, 38, 43, 0.14);
+  --shadow-specular: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --noise-opacity: 0.14;
+  --scanline-opacity: 0;
+  --uv-ambient: radial-gradient(circle at 80% 0%, rgba(255, 252, 245, 0.65), transparent 55%);
+  --map-tile-filter: saturate(0.65) contrast(1.04) brightness(1.01);
+}
+
+/* Solid backdrop fallback for HUD bracket panels on all 9 themes */
+:root,
+:root[data-theme='y3k'] { --surface-solid: rgba(242, 246, 252, 0.9); }
+:root[data-theme='mri'] { --surface-solid: rgba(8, 16, 24, 0.94); }
+:root[data-theme='uv'] { --surface-solid: rgba(22, 13, 42, 0.93); }
+:root[data-theme='dark-brutal'] { --surface-solid: #151517; }
+:root[data-theme='cyber'] { --surface-solid: rgba(5, 13, 10, 0.95); }
+
+/* ==========================================================================
+   2. EXTRA LAYOUTS FOR MONOLITH-APP (+2 URBAN/STREET, +2 HOMEY/COZY)
+   ========================================================================== */
+
+/* 06 POSTER: Urban Street Zine / Staggered Wheatpaste Masonry */
+:root[data-layout='poster'] .page-content {
+  max-width: 1380px;
+}
+
+:root[data-layout='poster'] .hero-slab {
+  padding: 58px 46px;
+}
+
+:root[data-layout='poster'] .hero-slab h1 {
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  line-height: 0.92;
+  max-width: 100%;
+}
+
+:root[data-layout='poster'] .timeline-line-bg,
+:root[data-layout='poster'] .timeline-line-fill,
+:root[data-layout='poster'] .timeline-marker {
+  display: none;
+}
+
+:root[data-layout='poster'] .vertical-timeline {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 34px 28px;
+  padding: 12px 0;
+}
+
+:root[data-layout='poster'] .timeline-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+:root[data-layout='poster'] .timeline-row.is-odd {
+  transform: translateY(34px);
+}
+
+:root[data-layout='poster'] .timeline-row .timeline-details,
+:root[data-layout='poster'] .timeline-row .timeline-media {
+  margin: 0 !important;
+  max-width: none;
+  order: initial !important;
+}
+
+/* 07 LEDGER: Industrial Factory Floor Horizontal Work-Order Strips */
+:root[data-layout='factory'] .page-content {
+  max-width: 1360px;
+}
+
+:root[data-layout='factory'] .hero-slab {
+  padding: 30px 34px;
+  margin-bottom: 44px;
+}
+
+:root[data-layout='factory'] .hero-top-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+:root[data-layout='factory'] .timeline-line-bg,
+:root[data-layout='factory'] .timeline-line-fill {
+  display: none;
+}
+
+:root[data-layout='factory'] .vertical-timeline {
+  gap: 14px;
+  padding: 0;
+}
+
+:root[data-layout='factory'] .timeline-row {
+  grid-template-columns: 56px 260px 1fr;
+  gap: 0;
+  border: 2px solid var(--border-hard);
+  background: var(--surface-slab);
+  box-shadow: var(--shadow-brutal);
+  align-items: stretch;
+}
+
+:root[data-layout='factory'] .timeline-row .timeline-marker {
+  order: 1 !important;
+  border-right: 2px solid var(--border-hard);
+  background: var(--surface-chrome);
+}
+
+:root[data-layout='factory'] .timeline-row .timeline-media {
+  order: 2 !important;
+  margin: 0 !important;
+  max-width: none;
+  border-right: 2px solid var(--border-hard);
+}
+
+:root[data-layout='factory'] .timeline-row .poly-tool-card {
+  border: none !important;
+  box-shadow: none !important;
+  height: 100%;
+  justify-content: center;
+  padding: 8px 10px;
+}
+
+:root[data-layout='factory'] .timeline-row .poly-tool-svg {
+  height: 120px;
+}
+
+:root[data-layout='factory'] .timeline-row .timeline-details {
+  order: 3 !important;
+  margin: 0 !important;
+  max-width: none;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* 08 CRAFT: Homey Residential Craftsman — Spacious Centered Welcoming Story */
+:root[data-layout='craftsman'] .page-content {
+  max-width: 960px;
+  padding-top: 64px;
+}
+
+:root[data-layout='craftsman'] .hero-slab {
+  text-align: center;
+  padding: 58px 48px;
+}
+
+:root[data-layout='craftsman'] .hero-top-grid {
+  align-items: center;
+}
+
+:root[data-layout='craftsman'] .eyebrow-tag {
+  justify-content: center;
+}
+
+:root[data-layout='craftsman'] .hero-slab h1,
+:root[data-layout='craftsman'] .hero-subtitle {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+:root[data-layout='craftsman'] .hero-actions {
+  justify-content: center;
+}
+
+:root[data-layout='craftsman'] .trust-cell {
+  border-left: none;
+  border-top: 3px solid var(--accent-primary);
+  padding-left: 0;
+  padding-top: 12px;
+  align-items: center;
+  text-align: center;
+}
+
+:root[data-layout='craftsman'] .timeline-line-bg,
+:root[data-layout='craftsman'] .timeline-line-fill,
+:root[data-layout='craftsman'] .timeline-marker {
+  display: none;
+}
+
+:root[data-layout='craftsman'] .vertical-timeline {
+  gap: 32px;
+  padding: 0;
+}
+
+:root[data-layout='craftsman'] .timeline-row {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 28px;
+  align-items: center;
+}
+
+:root[data-layout='craftsman'] .timeline-row .timeline-media {
+  order: 1 !important;
+  margin: 0 !important;
+  max-width: none;
+}
+
+:root[data-layout='craftsman'] .timeline-row .timeline-details {
+  order: 2 !important;
+  margin: 0 !important;
+  max-width: none;
+  padding: 32px;
+}
+
+/* 09 FAMILY: Neighborhood Local Builder — Warm Split Hero + Relaxed 2-Up Cards */
+:root[data-layout='neighborhood'] .page-content {
+  max-width: 1180px;
+  padding-top: 56px;
+}
+
+:root[data-layout='neighborhood'] .hero-slab {
+  padding: 48px;
+}
+
+:root[data-layout='neighborhood'] .hero-top-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: center;
+}
+
+:root[data-layout='neighborhood'] .timeline-line-bg,
+:root[data-layout='neighborhood'] .timeline-line-fill,
+:root[data-layout='neighborhood'] .timeline-marker {
+  display: none;
+}
+
+:root[data-layout='neighborhood'] .vertical-timeline {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  padding: 0;
+}
+
+:root[data-layout='neighborhood'] .timeline-row {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: stretch;
+}
+
+:root[data-layout='neighborhood'] .timeline-row .timeline-media {
+  order: 1 !important;
+  margin: 0 !important;
+  max-width: none;
+}
+
+:root[data-layout='neighborhood'] .timeline-row .timeline-details {
+  order: 2 !important;
+  margin: 0 !important;
+  max-width: none;
+  flex: 1;
+}
+
+/* ==========================================================================
+   3. 9 BACKGROUND PATTERNS & TEXTURES ([data-bg])
+   ========================================================================== */
+
+/* 01 FORMWORK: Poured concrete slab panel seams + tie-rod cone holes (kept!) */
+:root[data-bg='formwork'] body {
+  background-image:
+    var(--uv-ambient),
+    radial-gradient(circle at 18px 18px, var(--border-subtle) 2.2px, transparent 2.6px),
+    radial-gradient(circle at 142px 18px, var(--border-subtle) 2.2px, transparent 2.6px),
+    linear-gradient(var(--grid-line) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, var(--grid-line) 1.5px, transparent 1.5px),
+    linear-gradient(180deg, var(--bg-concrete) 0%, var(--bg-concrete-2) 100%);
+  background-size: 100% 100%, 160px 120px, 160px 120px, 160px 120px, 160px 120px, 100% 100%;
+}
+
+/* 02 PIXEL DITHER: True pixelated Bayer ordered dither + pixel concrete blocks */
+:root[data-bg='dither-concrete'] body {
+  background-image:
+    var(--uv-ambient),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' shape-rendering='crispEdges'%3E%3Cg fill='%23000000' fill-opacity='0.14'%3E%3Crect x='0' y='0' width='2' height='2'/%3E%3Crect x='4' y='2' width='2' height='2'/%3E%3Crect x='8' y='0' width='2' height='2'/%3E%3Crect x='12' y='2' width='2' height='2'/%3E%3Crect x='16' y='0' width='2' height='2'/%3E%3Crect x='20' y='2' width='2' height='2'/%3E%3Crect x='24' y='0' width='2' height='2'/%3E%3Crect x='28' y='2' width='2' height='2'/%3E%3Crect x='2' y='6' width='2' height='2'/%3E%3Crect x='10' y='6' width='2' height='2'/%3E%3Crect x='18' y='6' width='2' height='2'/%3E%3Crect x='26' y='6' width='2' height='2'/%3E%3Crect x='0' y='8' width='2' height='2'/%3E%3Crect x='6' y='10' width='2' height='2'/%3E%3Crect x='14' y='8' width='2' height='2'/%3E%3Crect x='22' y='10' width='2' height='2'/%3E%3Crect x='28' y='8' width='2' height='2'/%3E%3Crect x='4' y='14' width='2' height='2'/%3E%3Crect x='12' y='14' width='2' height='2'/%3E%3Crect x='20' y='14' width='2' height='2'/%3E%3Crect x='26' y='16' width='2' height='2'/%3E%3Crect x='2' y='18' width='2' height='2'/%3E%3Crect x='8' y='20' width='2' height='2'/%3E%3Crect x='16' y='18' width='2' height='2'/%3E%3Crect x='24' y='20' width='2' height='2'/%3E%3Crect x='0' y='24' width='2' height='2'/%3E%3Crect x='6' y='26' width='2' height='2'/%3E%3Crect x='14' y='24' width='2' height='2'/%3E%3Crect x='20' y='26' width='2' height='2'/%3E%3Crect x='28' y='24' width='2' height='2'/%3E%3Crect x='10' y='28' width='2' height='2'/%3E%3Crect x='22' y='30' width='2' height='2'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.12'%3E%3Crect x='2' y='0' width='2' height='2'/%3E%3Crect x='10' y='4' width='2' height='2'/%3E%3Crect x='18' y='2' width='2' height='2'/%3E%3Crect x='26' y='4' width='2' height='2'/%3E%3Crect x='4' y='10' width='2' height='2'/%3E%3Crect x='16' y='12' width='2' height='2'/%3E%3Crect x='28' y='12' width='2' height='2'/%3E%3Crect x='8' y='16' width='2' height='2'/%3E%3Crect x='22' y='18' width='2' height='2'/%3E%3Crect x='2' y='22' width='2' height='2'/%3E%3Crect x='14' y='22' width='2' height='2'/%3E%3Crect x='26' y='22' width='2' height='2'/%3E%3Crect x='6' y='28' width='2' height='2'/%3E%3Crect x='18' y='28' width='2' height='2'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128' shape-rendering='crispEdges'%3E%3Crect x='8' y='16' width='16' height='8' fill='%23000000' fill-opacity='0.06'/%3E%3Crect x='64' y='40' width='24' height='12' fill='%23ffffff' fill-opacity='0.05'/%3E%3Crect x='24' y='88' width='32' height='8' fill='%23000000' fill-opacity='0.05'/%3E%3Crect x='96' y='96' width='16' height='16' fill='%23ffffff' fill-opacity='0.05'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, var(--bg-concrete) 0%, var(--bg-concrete-2) 100%);
+  background-size: 100% 100%, 24px 24px, 128px 128px, 100% 100%;
+  image-rendering: pixelated;
+}
+
+/* 03 AGGREGATE: Exposed concrete terrazzo mineral stone chips */
+:root[data-bg='terrazzo'] body {
+  background-image:
+    var(--uv-ambient),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%23000000' fill-opacity='0.11'%3E%3Cpolygon points='18,22 29,17 26,31'/%3E%3Cpolygon points='84,14 96,20 88,28 79,22'/%3E%3Cpolygon points='142,38 156,33 151,48'/%3E%3Cpolygon points='46,78 58,72 62,86 48,88'/%3E%3Cpolygon points='118,92 129,88 124,102'/%3E%3Cpolygon points='18,134 32,128 28,144'/%3E%3Cpolygon points='92,148 106,142 102,158 88,154'/%3E%3Cpolygon points='154,132 166,140 156,149'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.14'%3E%3Cpolygon points='54,32 64,28 60,40'/%3E%3Cpolygon points='124,18 134,26 120,29'/%3E%3Cpolygon points='22,86 30,80 34,94'/%3E%3Cpolygon points='88,68 98,64 95,78'/%3E%3Cpolygon points='154,84 166,78 162,92'/%3E%3Cpolygon points='56,128 68,124 64,138'/%3E%3Cpolygon points='132,146 144,142 138,156'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, var(--bg-concrete) 0%, var(--bg-concrete-2) 100%);
+  background-size: 100% 100%, 180px 180px, 100% 100%;
+}
+
+/* 04 FLUTED: Architectural ribbed vertical fluted concrete wall */
+:root[data-bg='fluted'] body {
+  background-image:
+    var(--uv-ambient),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 6px,
+      rgba(0, 0, 0, 0.11) 6px,
+      rgba(0, 0, 0, 0.11) 12px,
+      transparent 12px,
+      transparent 28px
+    ),
+    linear-gradient(180deg, var(--bg-concrete) 0%, var(--bg-concrete-2) 100%);
+  background-size: 100% 100%, 28px 100%, 100% 100%;
+}
+
+/* 05 CMU BLOCK: Architectural running-bond cinderblock masonry courses */
+:root[data-bg='cinder'] body {
+  background-image:
+    var(--uv-ambient),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cg fill='none' stroke='%238896a4' stroke-opacity='0.22' stroke-width='1.4'%3E%3Cpath d='M0,0 H120 M0,30 H120 M0,0 V30 M60,0 V30 M30,30 V60 M90,30 V60'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, var(--bg-concrete) 0%, var(--bg-concrete-2) 100%);
+  background-size: 100% 100%, 120px 60px, 100% 100%;
+}
+
+/* 06 TREAD PLATE (Urban/Industrial): Steel diamond-plate workshop floor */
+:root[data-bg='diamond-plate'] body {
+  background-image:
+    var(--uv-ambient),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%239aa5b1' fill-opacity='0.18'%3E%3Cpath d='M12,6 L18,12 L15,15 L9,9 Z'/%3E%3Cpath d='M36,6 L30,12 L33,15 L39,9 Z'/%3E%3Cpath d='M36,30 L42,36 L39,39 L33,33 Z'/%3E%3Cpath d='M12,30 L6,36 L9,39 L15,33 Z'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, var(--bg-concrete) 0%, var(--bg-concrete-2) 100%);
+  background-size: 100% 100%, 48px 48px, 100% 100%;
+}
+
+/* 07 STREET CURB (Urban/Street): Weathered sidewalk expansion joints + hazard curb trim */
+:root[data-bg='street-curb'] body {
+  background-image:
+    var(--uv-ambient),
+    repeating-linear-gradient(
+      -45deg,
+      var(--accent-soft) 0px,
+      var(--accent-soft) 14px,
+      transparent 14px,
+      transparent 28px
+    ),
+    linear-gradient(var(--border-subtle) 2px, transparent 2px),
+    linear-gradient(90deg, var(--grid-line) 2px, transparent 2px),
+    linear-gradient(180deg, var(--bg-concrete) 0%, var(--bg-concrete-2) 100%);
+  background-size: 100% 100%, 18px 100%, 100% 240px, 240px 100%, 100% 100%;
+  background-repeat: no-repeat, repeat-y, repeat, repeat, no-repeat;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+}
+
+/* 08 LIME PLASTER (Homey/Cozy): Warm hand-troweled limewash plaster */
+:root[data-bg='lime-plaster'] body {
+  background-image:
+    radial-gradient(ellipse at 18% 22%, rgba(255, 255, 255, 0.22), transparent 55%),
+    radial-gradient(ellipse at 78% 68%, rgba(0, 0, 0, 0.06), transparent 58%),
+    radial-gradient(ellipse at 52% 45%, rgba(255, 250, 240, 0.16), transparent 62%),
+    linear-gradient(180deg, var(--bg-concrete) 0%, var(--bg-concrete-2) 100%);
+  background-size: 100% 100%;
+}
+
+/* 09 CEDAR SLAT (Homey/Cozy): Architectural vertical shiplap / wood tongue-and-groove */
+:root[data-bg='cedar-slat'] body {
+  background-image:
+    var(--uv-ambient),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 76px,
+      var(--border-subtle) 76px,
+      var(--border-subtle) 78px,
+      rgba(255, 255, 255, 0.08) 78px,
+      rgba(255, 255, 255, 0.08) 80px
+    ),
+    linear-gradient(180deg, var(--bg-concrete) 0%, var(--bg-concrete-2) 100%);
+  background-size: 100% 100%, 80px 100%, 100% 100%;
+}
+
+/* ==========================================================================
+   4. 9 FONT PAIRINGS ([data-font])
+   ========================================================================== */
+:root[data-font='grotesk'] {
+  --font-display: 'Space Grotesk', 'Helvetica Neue', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+:root[data-font='condensed'] {
+  --font-display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+:root[data-font='condensed'] .hero-slab h1 {
+  font-size: clamp(2.8rem, 5.4vw, 4.6rem);
+  line-height: 0.94;
+}
+
+:root[data-font='syne'] {
+  --font-display: 'Syne', system-ui, sans-serif;
+  --font-mono: 'Share Tech Mono', ui-monospace, monospace;
+}
+
+:root[data-font='orbitron'] {
+  --font-display: 'Orbitron', system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+}
+
+:root[data-font='orbitron'] .hero-slab h1 {
+  font-size: clamp(1.85rem, 3.6vw, 2.95rem);
+  line-height: 1.12;
+}
+
+:root[data-font='mono'] {
+  --font-display: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+/* 06 STREET (Urban/Street): Heavy poster Anton headlines + raw mono specs */
+:root[data-font='street'] {
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+:root[data-font='street'] h1,
+:root[data-font='street'] h2,
+:root[data-font='street'] .brand-title {
+  font-family: 'Anton', Impact, sans-serif !important;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+:root[data-font='street'] .hero-slab h1 {
+  font-size: clamp(2.8rem, 5.6vw, 4.8rem);
+  line-height: 0.96;
+}
+
+/* 07 FOUNDRY (Industrial): Beveled machine-shop Chakra Petch + JetBrains Mono */
+:root[data-font='foundry'] {
+  --font-display: 'Chakra Petch', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+:root[data-font='foundry'] h1,
+:root[data-font='foundry'] h2,
+:root[data-font='foundry'] h3 {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* 08 HERITAGE (Homey/Family): Warm editorial Fraunces serif + friendly DM Sans */
+:root[data-font='heritage'] {
+  --font-display: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'DM Sans', system-ui, sans-serif;
+}
+
+:root[data-font='heritage'] h1,
+:root[data-font='heritage'] h2,
+:root[data-font='heritage'] h3,
+:root[data-font='heritage'] .brand-title {
+  font-family: 'Fraunces', Georgia, serif !important;
+  text-transform: none !important;
+  letter-spacing: -0.02em;
+}
+
+:root[data-font='heritage'] .hero-slab h1 {
+  font-size: clamp(2.3rem, 4.5vw, 3.6rem);
+  line-height: 1.08;
+}
+
+/* 09 FAMILY (Homey/Cozy): Approachable Bitter slab-serif + Plus Jakarta Sans */
+:root[data-font='neighbor'] {
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+:root[data-font='neighbor'] h1,
+:root[data-font='neighbor'] h2,
+:root[data-font='neighbor'] h3,
+:root[data-font='neighbor'] .brand-title {
+  font-family: 'Bitter', Georgia, serif !important;
+  text-transform: none !important;
+  letter-spacing: -0.015em;
+}
+
+/* ==========================================================================
+   5. 9 BOX ARCHITECTURE & SURFACE STYLES ([data-box]) — NO CAD DASH!
+   ========================================================================== */
+
+/* 02 GLASS (Hairline Flat Glass): Thin 1px pane, frosted glass, zero hard shadow */
+:root[data-box='hairline'] .hero-slab,
+:root[data-box='hairline'] .timeline-details,
+:root[data-box='hairline'] .poly-tool-card,
+:root[data-box='hairline'] .brutal-card,
+:root[data-box='hairline'] .estimate-result-card,
+:root[data-box='hairline'] .form-section,
+:root[data-box='hairline'] .mode-switch-bar,
+:root[data-box='hairline'] .panel-card,
+:root[data-box='hairline'] .workspace-topbar,
+:root[data-box='hairline'] .kpi-box,
+:root[data-box='hairline'] .three-viewport-shell,
+:root[data-box='hairline'] .modal-box {
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(22px);
+}
+
+/* 03 HEAVY 4PX (Monolith Block): Massive 4px concrete walls + 10px hard offset shadow */
+:root[data-box='heavy'] .hero-slab,
+:root[data-box='heavy'] .timeline-details,
+:root[data-box='heavy'] .poly-tool-card,
+:root[data-box='heavy'] .brutal-card,
+:root[data-box='heavy'] .estimate-result-card,
+:root[data-box='heavy'] .form-section,
+:root[data-box='heavy'] .mode-switch-bar,
+:root[data-box='heavy'] .panel-card,
+:root[data-box='heavy'] .workspace-topbar,
+:root[data-box='heavy'] .kpi-box,
+:root[data-box='heavy'] .three-viewport-shell,
+:root[data-box='heavy'] .modal-box {
+  border: 4px solid var(--border-hard) !important;
+  box-shadow: 10px 10px 0 var(--border-hard) !important;
+}
+
+/* 04 HUD FRAME: Ghost 1px perimeter + glowing L-corner registration brackets */
+:root[data-box='bracket'] .hero-slab,
+:root[data-box='bracket'] .timeline-details,
+:root[data-box='bracket'] .poly-tool-card,
+:root[data-box='bracket'] .brutal-card,
+:root[data-box='bracket'] .estimate-result-card,
+:root[data-box='bracket'] .form-section,
+:root[data-box='bracket'] .panel-card,
+:root[data-box='bracket'] .workspace-topbar,
+:root[data-box='bracket'] .kpi-box,
+:root[data-box='bracket'] .three-viewport-shell {
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: inset 0 0 0 1px var(--border-subtle), 0 0 22px var(--accent-soft) !important;
+  background-image:
+    linear-gradient(to right, var(--accent-primary) 16px, transparent 16px),
+    linear-gradient(to bottom, var(--accent-primary) 16px, transparent 16px),
+    linear-gradient(to left, var(--accent-primary) 16px, transparent 16px),
+    linear-gradient(to bottom, var(--accent-primary) 16px, transparent 16px),
+    linear-gradient(to right, var(--accent-primary) 16px, transparent 16px),
+    linear-gradient(to top, var(--accent-primary) 16px, transparent 16px),
+    linear-gradient(to left, var(--accent-primary) 16px, transparent 16px),
+    linear-gradient(to top, var(--accent-primary) 16px, transparent 16px);
+  background-position:
+    0 0, 0 0,
+    100% 0, 100% 0,
+    0 100%, 0 100%,
+    100% 100%, 100% 100%;
+  background-size:
+    18px 2px, 2px 18px,
+    18px 2px, 2px 18px,
+    18px 2px, 2px 18px,
+    18px 2px, 2px 18px;
+  background-repeat: no-repeat;
+  background-color: var(--surface-solid);
+}
+
+/* 05 CHAMFER CUT: True 45-degree milled bevel corner cuts via clip-path */
+:root[data-box='chamfer'] .hero-slab,
+:root[data-box='chamfer'] .timeline-details,
+:root[data-box='chamfer'] .poly-tool-card,
+:root[data-box='chamfer'] .brutal-card,
+:root[data-box='chamfer'] .estimate-result-card,
+:root[data-box='chamfer'] .form-section,
+:root[data-box='chamfer'] .panel-card,
+:root[data-box='chamfer'] .workspace-topbar,
+:root[data-box='chamfer'] .kpi-box,
+:root[data-box='chamfer'] .three-viewport-shell {
+  clip-path: polygon(
+    18px 0,
+    100% 0,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    0 100%,
+    0 18px
+  );
+  border: 2px solid var(--accent-primary) !important;
+  box-shadow: inset 0 0 0 1px var(--accent-glow) !important;
+}
+
+:root[data-box='chamfer'] .btn-primary,
+:root[data-box='chamfer'] .btn-secondary {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+/* 06 STREET TAG BAR (Urban/Street): Bold 7px top hazard stripe + matte stamp shadow */
+:root[data-box='street-tag'] .hero-slab,
+:root[data-box='street-tag'] .timeline-details,
+:root[data-box='street-tag'] .poly-tool-card,
+:root[data-box='street-tag'] .brutal-card,
+:root[data-box='street-tag'] .estimate-result-card,
+:root[data-box='street-tag'] .form-section,
+:root[data-box='street-tag'] .panel-card,
+:root[data-box='street-tag'] .workspace-topbar,
+:root[data-box='street-tag'] .kpi-box,
+:root[data-box='street-tag'] .three-viewport-shell {
+  border: 2px solid var(--border-hard) !important;
+  border-top: 8px solid var(--accent-primary) !important;
+  background: var(--surface-solid) !important;
+  box-shadow: 7px 7px 0 rgba(0, 0, 0, 0.55) !important;
+}
+
+/* 07 BOLTED STEEL PLATE (Industrial): Recessed double groove + 4 corner rivet dots */
+:root[data-box='steel-plate'] .hero-slab,
+:root[data-box='steel-plate'] .timeline-details,
+:root[data-box='steel-plate'] .poly-tool-card,
+:root[data-box='steel-plate'] .brutal-card,
+:root[data-box='steel-plate'] .estimate-result-card,
+:root[data-box='steel-plate'] .form-section,
+:root[data-box='steel-plate'] .panel-card,
+:root[data-box='steel-plate'] .workspace-topbar,
+:root[data-box='steel-plate'] .kpi-box,
+:root[data-box='steel-plate'] .three-viewport-shell {
+  border: 3px solid var(--border-hard) !important;
+  box-shadow: inset 0 0 0 4px var(--bg-concrete), inset 0 0 0 5px var(--border-subtle), 5px 5px 0 rgba(0, 0, 0, 0.35) !important;
+  background-image:
+    radial-gradient(circle at 12px 12px, var(--accent-primary) 2.5px, transparent 3px),
+    radial-gradient(circle at calc(100% - 12px) 12px, var(--accent-primary) 2.5px, transparent 3px),
+    radial-gradient(circle at 12px calc(100% - 12px), var(--accent-primary) 2.5px, transparent 3px),
+    radial-gradient(circle at calc(100% - 12px) calc(100% - 12px), var(--accent-primary) 2.5px, transparent 3px);
+  background-color: var(--surface-solid);
+}
+
+/* 08 COZY CARD (Homey/Family): Soft 16px rounded corners + diffused warm elevation */
+:root[data-box='cozy-card'] .hero-slab,
+:root[data-box='cozy-card'] .timeline-details,
+:root[data-box='cozy-card'] .poly-tool-card,
+:root[data-box='cozy-card'] .brutal-card,
+:root[data-box='cozy-card'] .estimate-result-card,
+:root[data-box='cozy-card'] .form-section,
+:root[data-box='cozy-card'] .mode-switch-bar,
+:root[data-box='cozy-card'] .panel-card,
+:root[data-box='cozy-card'] .workspace-topbar,
+:root[data-box='cozy-card'] .kpi-box,
+:root[data-box='cozy-card'] .three-viewport-shell,
+:root[data-box='cozy-card'] .modal-box,
+:root[data-box='cozy-card'] .modal-fullscreen-content {
+  border-radius: 16px !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: 0 12px 32px rgba(20, 16, 12, 0.1), 0 2px 6px rgba(20, 16, 12, 0.05) !important;
+}
+
+:root[data-box='cozy-card'] .btn-primary,
+:root[data-box='cozy-card'] .btn-secondary,
+:root[data-box='cozy-card'] .brutal-input,
+:root[data-box='cozy-card'] .brutal-select,
+:root[data-box='cozy-card'] .brutal-textarea,
+:root[data-box='cozy-card'] .mt-input,
+:root[data-box='cozy-card'] .mt-select,
+:root[data-box='cozy-card'] .pill-option,
+:root[data-box='cozy-card'] .tool-nav-btn,
+:root[data-box='cozy-card'] .rbq-badge,
+:root[data-box='cozy-card'] .timeline-tabs,
+:root[data-box='cozy-card'] .lang-toggle,
+:root[data-box='cozy-card'] .stat-box,
+:root[data-box='cozy-card'] .dropzone {
+  border-radius: 10px !important;
+  box-shadow: 0 2px 8px rgba(20, 16, 12, 0.06) !important;
+}
+
+:root[data-box='cozy-card'] .circle-node {
+  border-radius: 50% !important;
+}
+
+/* 09 TIMBER MATTE FRAME (Homey/Family): Soft 6px corners + thick warm left accent spine */
+:root[data-box='timber-frame'] .hero-slab,
+:root[data-box='timber-frame'] .timeline-details,
+:root[data-box='timber-frame'] .poly-tool-card,
+:root[data-box='timber-frame'] .brutal-card,
+:root[data-box='timber-frame'] .estimate-result-card,
+:root[data-box='timber-frame'] .form-section,
+:root[data-box='timber-frame'] .panel-card,
+:root[data-box='timber-frame'] .workspace-topbar,
+:root[data-box='timber-frame'] .kpi-box,
+:root[data-box='timber-frame'] .three-viewport-shell {
+  border-radius: 6px !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-left: 6px solid var(--accent-primary) !important;
+  box-shadow: 0 6px 18px rgba(24, 18, 12, 0.09) !important;
+}
+
+:root[data-box='timber-frame'] .btn-primary,
+:root[data-box='timber-frame'] .btn-secondary,
+:root[data-box='timber-frame'] .brutal-input,
+:root[data-box='timber-frame'] .brutal-select,
+:root[data-box='timber-frame'] .brutal-textarea,
+:root[data-box='timber-frame'] .mt-input,
+:root[data-box='timber-frame'] .mt-select,
+:root[data-box='timber-frame'] .pill-option {
+  border-radius: 5px !important;
+}
+
+/* ==========================================================================
+   6. LAB DOCK ENHANCEMENTS FOR 9-OPTION ROWS (GROUP SEPARATORS + COMPACT FIT)
+   ========================================================================== */
+.lab-dock {
+  max-width: calc(100vw - 24px);
+}
+
+.lab-dock .lab-pills-stack {
+  display: flex;
+  flex-direction: column;
+  overflow-x: auto;
+}
+
+.lab-dock .lab-pill-row {
+  flex-wrap: nowrap;
+}
+
+.lab-dock .lab-pill-row + .lab-pill-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.lab-dock .lab-pill-label {
+  width: 48px;
+  flex-shrink: 0;
+}
+
+.lab-dock .lab-pill-row button {
+  font-size: 0.6rem;
+  padding: 4px 6px;
+}
+
+.lab-dock .lab-pill-row button.lab-sep {
+  margin-left: 8px;
+  position: relative;
+}
+
+.lab-dock .lab-pill-row button.lab-sep::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 2px;
+  bottom: 2px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Responsive fixes for new layouts */
+@media (max-width: 960px) {
+  :root[data-layout='poster'] .vertical-timeline,
+  :root[data-layout='neighborhood'] .vertical-timeline,
+  :root[data-layout='craftsman'] .timeline-row,
+  :root[data-layout='neighborhood'] .hero-top-grid,
+  :root[data-layout='factory'] .hero-top-grid {
+    grid-template-columns: 1fr;
+  }
+  :root[data-layout='poster'] .timeline-row.is-odd {
+    transform: none;
+  }
+  :root[data-layout='factory'] .timeline-row {
+    grid-template-columns: 1fr;
+  }
+  :root[data-layout='factory'] .timeline-row .timeline-marker,
+  :root[data-layout='factory'] .timeline-row .timeline-media {
+    border-right: none;
+    border-bottom: 2px solid var(--border-hard);
+  }
+}
+
+
+/* ==========================================================================
+   7. ARCHITECTURAL DESIGN COMPONENTS (MANIFESTO, SERVICES, FEATURED, FAQ)
+   ========================================================================== */
+.arch-section {
+  margin-bottom: 84px;
+}
+
+.section-sub {
+  margin: 6px 0 0 0;
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+/* 01. Manifesto & Metrics */
+.manifesto-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 36px;
+  align-items: start;
+  margin-bottom: 22px;
+}
+
+.manifesto-lead {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.3vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--text-primary);
+}
+
+.manifesto-body-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.manifesto-body-cols p {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.metric-card {
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.metric-sub {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--accent-primary);
+}
+
+.metric-value {
+  font-family: var(--font-mono);
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--text-primary);
+}
+
+.metric-label {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* 02. Core Capabilities / Services Grid */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.service-card {
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.18s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+}
+
+.service-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.service-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 8px;
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+}
+
+.service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.service-tag {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 3px 6px;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.service-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.service-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.service-cta {
+  margin-top: 6px;
+}
+
+/* 03. Featured Montreal Builds */
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.featured-card {
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease;
+}
+
+.featured-card:hover {
+  transform: translateY(-3px);
+}
+
+.featured-photo-wrap {
+  position: relative;
+  height: 220px;
+  background: var(--bg-concrete-2);
+  border-bottom: 2px solid var(--border-hard);
+  overflow: hidden;
+}
+
+.featured-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.featured-card:hover .featured-photo-wrap img {
+  transform: scale(1.04);
+}
+
+.featured-photo-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  color: var(--text-secondary);
+  letter-spacing: 0.12em;
+}
+
+.featured-coord-tag {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 4px 8px;
+  background: rgba(10, 12, 16, 0.84);
+  color: #f8fafc;
+  border: 1px solid var(--accent-primary);
+}
+
+.featured-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.featured-body h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.featured-body p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+/* 05. Oversized Statement Band & Client Testimonials */
+.statement-band {
+  margin-bottom: 84px;
+  padding: 36px 32px;
+  text-align: center;
+  background: var(--surface-chrome);
+}
+
+.statement-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.8vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.testimonial-card {
+  margin: 0;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.testimonial-quote {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--text-primary);
+}
+
+.testimonial-meta {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.testimonial-meta strong {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.testimonial-meta span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent-primary);
+  font-weight: 700;
+}
+
+/* 06. Interactive FAQ Accordion */
+.faq-layout {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  padding: 0;
+  overflow: hidden;
+}
+
+.faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.faq-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.faq-question {
+  flex: 1;
+}
+
+.faq-icon {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--accent-primary);
+  width: 24px;
+  text-align: center;
+}
+
+.faq-answer {
+  padding: 0 20px 20px 52px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.faq-answer p {
+  margin: 14px 0 0 0;
+  font-size: 0.91rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   8. 3-COLUMN SEPARATED DESIGN LAB MATRIX (SHARED BY BOTH APPS)
+   ========================================================================== */
+.lab-matrix {
+  display: flex;
+  flex-direction: column;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+}
+
+.lab-matrix-header,
+.lab-matrix-row {
+  display: grid;
+  grid-template-columns: 52px 426px 158px 168px 292px;
+  align-items: stretch;
+}
+
+.lab-matrix-header {
+  border-bottom: 2px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.lab-matrix-row + .lab-matrix-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.lab-row-label {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+  border-right: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.lab-col-head {
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.lab-col-head.col-core {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.08);
+  border-right: 2px solid rgba(255, 255, 255, 0.28);
+}
+
+.lab-col-head.col-urban {
+  color: #facc15;
+  background: rgba(250, 204, 21, 0.09);
+  border-right: 2px solid rgba(255, 255, 255, 0.28);
+}
+
+.lab-col-head.col-family {
+  color: #86efac;
+  background: rgba(134, 239, 172, 0.09);
+}
+
+.lab-col-cell {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  flex-wrap: nowrap;
+}
+
+.lab-col-cell.col-core {
+  background: rgba(56, 189, 248, 0.03);
+  border-right: 2px solid rgba(255, 255, 255, 0.28);
+}
+
+.lab-col-cell.col-urban {
+  background: rgba(250, 204, 21, 0.04);
+  border-right: 2px solid rgba(255, 255, 255, 0.28);
+}
+
+.lab-col-cell.col-family {
+  background: rgba(134, 239, 172, 0.04);
+}
+
+.lab-col-cell button {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #e2e8f0;
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 4px 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+}
+
+.lab-col-cell button:hover {
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.lab-col-cell button.active {
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+@media (max-width: 1120px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .metrics-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .featured-grid,
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .manifesto-grid,
+  .manifesto-body-cols,
+  .faq-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .services-grid,
+  .metrics-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   9. ARCHITECTURAL STUDIO REFERENCE THEMES (FROM UPLOADED REF 1, REF 2, REF 3)
+   ========================================================================== */
+
+/* REF 01: SWISS WHITE STUDIO (Pure white, 1px hairline vertical grid, black ink) */
+:root[data-theme='studio-swiss'] {
+  --bg-concrete: #ffffff;
+  --bg-concrete-2: #ffffff;
+  --sidebar-bg: #ffffff;
+  --surface-slab: #ffffff;
+  --surface-slab-strong: #ffffff;
+  --surface-chrome: #ffffff;
+  --surface-input: #ffffff;
+  --surface-dark-bar: #111111;
+  --surface-solid: #ffffff;
+
+  --text-primary: #111111;
+  --text-secondary: #5c626b;
+  --text-on-accent: #ffffff;
+  --text-on-dark: #ffffff;
+
+  --border-hard: #d8dce2;
+  --border-subtle: #e6e9ee;
+  --grid-line: rgba(17, 17, 17, 0.08);
+
+  --accent-primary: #111111;
+  --accent-secondary: #4b5563;
+  --accent-glow: transparent;
+  --accent-soft: rgba(17, 17, 17, 0.05);
+  --badge-bg: #111111;
+  --badge-text: #ffffff;
+
+  --poly-hi: #f3f4f6;
+  --poly-mid: #d1d5db;
+  --poly-lo: #6b7280;
+  --poly-deep: #111111;
+  --poly-stroke: #111111;
+
+  --shadow-brutal: none;
+  --shadow-specular: none;
+  --noise-opacity: 0;
+  --scanline-opacity: 0;
+  --uv-ambient: none;
+  --map-tile-filter: grayscale(100%) contrast(1.06) brightness(1.04);
+}
+
+/* REF 02: WARM MONOGRAPH (Alabaster ivory + deep obsidian charcoal dark showcase bands) */
+:root[data-theme='studio-monograph'] {
+  --bg-concrete: #faf8f4;
+  --bg-concrete-2: #f4f0e8;
+  --sidebar-bg: #f6f3ed;
+  --surface-slab: #ffffff;
+  --surface-slab-strong: #ffffff;
+  --surface-chrome: linear-gradient(180deg, #ffffff 0%, #f9f6f0 100%);
+  --surface-input: #ffffff;
+  --surface-dark-bar: #181715;
+  --surface-solid: #ffffff;
+
+  --text-primary: #1a1917;
+  --text-secondary: #68635c;
+  --text-on-accent: #faf8f4;
+  --text-on-dark: #f7f4ee;
+
+  --border-hard: #d9d3c9;
+  --border-subtle: #e8e3da;
+  --grid-line: rgba(26, 25, 23, 0.06);
+
+  --accent-primary: #1a1917;
+  --accent-secondary: #9c7a54;
+  --accent-glow: rgba(156, 122, 84, 0.16);
+  --accent-soft: rgba(156, 122, 84, 0.1);
+  --badge-bg: #1a1917;
+  --badge-text: #faf8f4;
+
+  --poly-hi: #f5efe6;
+  --poly-mid: #c7b8a3;
+  --poly-lo: #756858;
+  --poly-deep: #1c1a17;
+  --poly-stroke: #1c1a17;
+
+  --shadow-brutal: 0 8px 24px rgba(24, 23, 21, 0.05);
+  --shadow-specular: none;
+  --noise-opacity: 0.03;
+  --scanline-opacity: 0;
+  --uv-ambient: none;
+  --map-tile-filter: sepia(12%) contrast(1.03);
+}
+
+/* Signature Ref 02 Dark Charcoal Services Showcase Band */
+:root[data-theme='studio-monograph'] .services-section {
+  background: #181715;
+  color: #f6f3ed;
+  padding: 48px 36px;
+  border: 1px solid #2b2926;
+}
+
+:root[data-theme='studio-monograph'] .services-section .section-title,
+:root[data-theme='studio-monograph'] .services-section .service-card h3 {
+  color: #f6f3ed;
+}
+
+:root[data-theme='studio-monograph'] .services-section .section-sub,
+:root[data-theme='studio-monograph'] .services-section .service-card p,
+:root[data-theme='studio-monograph'] .services-section .service-tag {
+  color: #a8a298;
+}
+
+:root[data-theme='studio-monograph'] .services-section .service-card {
+  background: #21201d !important;
+  border-color: #34322d !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme='studio-monograph'] .services-section .service-num {
+  background: #9c7a54;
+  color: #181715;
+}
+
+:root[data-theme='studio-monograph'] .services-section .link-btn {
+  color: #d6b992;
+}
+
+:root[data-theme='studio-monograph'] .statement-band {
+  background: #181715 !important;
+  border-color: #2b2926 !important;
+}
+
+:root[data-theme='studio-monograph'] .statement-band .statement-text {
+  color: #f6f3ed;
+}
+
+/* REF 03: SKY CONCRETE MODERNISM (Airy icy-white + architectural sky-blue concrete) */
+:root[data-theme='studio-sky'] {
+  --bg-concrete: #f4f7fb;
+  --bg-concrete-2: #eaf0f7;
+  --sidebar-bg: #eef3f9;
+  --surface-slab: #ffffff;
+  --surface-slab-strong: #ffffff;
+  --surface-chrome: linear-gradient(160deg, #ffffff 0%, #edf4fb 100%);
+  --surface-input: #ffffff;
+  --surface-dark-bar: #1a2d40;
+  --surface-solid: #ffffff;
+
+  --text-primary: #172838;
+  --text-secondary: #536b82;
+  --text-on-accent: #ffffff;
+  --text-on-dark: #f2f7fc;
+
+  --border-hard: #c5d6e6;
+  --border-subtle: #dce7f2;
+  --grid-line: rgba(45, 92, 134, 0.07);
+
+  --accent-primary: #3b6f9c;
+  --accent-secondary: #689bc4;
+  --accent-glow: rgba(59, 111, 156, 0.22);
+  --accent-soft: rgba(59, 111, 156, 0.1);
+  --badge-bg: #3b6f9c;
+  --badge-text: #ffffff;
+
+  --poly-hi: #edf4fb;
+  --poly-mid: #a9c5de;
+  --poly-lo: #507ea6;
+  --poly-deep: #1b364f;
+  --poly-stroke: #1f3c56;
+
+  --shadow-brutal: 0 12px 30px rgba(27, 54, 79, 0.08);
+  --shadow-specular: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --noise-opacity: 0.02;
+  --scanline-opacity: 0;
+  --uv-ambient: radial-gradient(circle at 75% 0%, rgba(125, 178, 224, 0.26), transparent 52%);
+  --map-tile-filter: saturate(0.75) hue-rotate(8deg) brightness(1.03);
+}
+
+/* ==========================================================================
+   10. STUDIO REFERENCE LAYOUTS (10 REF 1 GRID | 11 REF 2 MONO | 12 REF 3 AIRY)
+   ========================================================================== */
+
+/* 10 REF 1 GRID: Swiss Studio 1:3 Asymmetric Architectural Grid */
+:root[data-layout='swiss-grid'] .page-content {
+  max-width: 1280px;
+  padding-top: 28px;
+}
+
+:root[data-layout='swiss-grid'] .hero-slab {
+  padding: 72px 44px 42px;
+  border-left: none !important;
+  border-right: none !important;
+}
+
+:root[data-layout='swiss-grid'] .manifesto-grid {
+  grid-template-columns: 0.45fr 1.55fr;
+}
+
+:root[data-layout='swiss-grid'] .timeline-line-bg,
+:root[data-layout='swiss-grid'] .timeline-line-fill {
+  display: none;
+}
+
+:root[data-layout='swiss-grid'] .timeline-row {
+  grid-template-columns: 80px 0.85fr 1.15fr;
+  gap: 28px;
+  padding: 28px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+:root[data-layout='swiss-grid'] .timeline-row .timeline-marker {
+  order: 1 !important;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+:root[data-layout='swiss-grid'] .timeline-row .timeline-details {
+  order: 2 !important;
+  margin: 0 !important;
+  max-width: none;
+}
+
+:root[data-layout='swiss-grid'] .timeline-row .timeline-media {
+  order: 3 !important;
+  margin: 0 !important;
+  max-width: none;
+}
+
+/* 11 REF 2 MONO: Warm Architectural Monograph */
+:root[data-layout='monograph'] .page-content {
+  max-width: 1260px;
+  padding-top: 40px;
+}
+
+:root[data-layout='monograph'] .hero-slab {
+  padding: 64px 52px;
+}
+
+:root[data-layout='monograph'] .hero-top-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 44px;
+  align-items: end;
+}
+
+:root[data-layout='monograph'] .featured-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+:root[data-layout='monograph'] .featured-card:first-child {
+  grid-column: span 2;
+}
+
+:root[data-layout='monograph'] .featured-card:first-child .featured-photo-wrap {
+  height: 320px;
+}
+
+/* 12 REF 3 AIRY: Modernist Light Architectural Home-Builder */
+:root[data-layout='modernist'] .page-content {
+  max-width: 1180px;
+  padding-top: 48px;
+}
+
+:root[data-layout='modernist'] .section-header-row {
+  justify-content: center;
+  text-align: center;
+  border-bottom: none;
+  flex-direction: column;
+  align-items: center;
+}
+
+:root[data-layout='modernist'] .hero-slab {
+  text-align: center;
+  padding: 68px 48px;
+}
+
+:root[data-layout='modernist'] .hero-top-grid,
+:root[data-layout='modernist'] .eyebrow-tag,
+:root[data-layout='modernist'] .hero-actions {
+  align-items: center;
+  justify-content: center;
+}
+
+:root[data-layout='modernist'] .hero-slab h1,
+:root[data-layout='modernist'] .hero-subtitle {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+:root[data-layout='modernist'] .featured-grid {
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+:root[data-layout='modernist'] .featured-card {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+}
+
+:root[data-layout='modernist'] .featured-photo-wrap {
+  height: 290px;
+  border-bottom: none;
+  border-right: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
+   11. STUDIO REFERENCE BACKGROUNDS (10 V-COLS | 11 IVORY | 12 SKY FACET)
+   ========================================================================== */
+
+/* 10 V-COLS (Ref 1): Pure continuous vertical architectural column lines */
+:root[data-bg='studio-columns'] body {
+  background-image:
+    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(180deg, var(--bg-concrete) 0%, var(--bg-concrete-2) 100%);
+  background-size: 25% 100%, 100% 100%;
+}
+
+/* 11 IVORY (Ref 2): Clean minimalist architectural monograph surface */
+:root[data-bg='studio-ivory'] body {
+  background-image: linear-gradient(180deg, var(--bg-concrete) 0%, var(--bg-concrete-2) 100%);
+  background-size: 100% 100%;
+}
+
+/* 12 SKY FACET (Ref 3): Subtle translucent architectural sky-concrete geometric facets */
+:root[data-bg='studio-facets'] body {
+  background-image:
+    var(--uv-ambient),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640'%3E%3Cpolygon points='0,0 380,0 220,340 0,260' fill='%233b6f9c' fill-opacity='0.045'/%3E%3Cpolygon points='380,0 640,0 640,390 220,340' fill='%23ffffff' fill-opacity='0.35'/%3E%3Cpolygon points='0,260 220,340 160,640 0,640' fill='%233b6f9c' fill-opacity='0.03'/%3E%3Cpolygon points='220,340 640,390 480,640 160,640' fill='%233b6f9c' fill-opacity='0.055'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, var(--bg-concrete) 0%, var(--bg-concrete-2) 100%);
+  background-size: 100% 100%, 640px 640px, 100% 100%;
+}
+
+/* ==========================================================================
+   12. STUDIO REFERENCE FONTS (10 SWISS | 11 STUDIO | 12 AIRY)
+   ========================================================================== */
+:root[data-font='swiss-sans'] {
+  --font-display: 'DM Sans', 'Helvetica Neue', sans-serif;
+  --font-mono: 'DM Sans', 'Helvetica Neue', sans-serif;
+}
+
+:root[data-font='swiss-sans'] h1,
+:root[data-font='swiss-sans'] h2,
+:root[data-font='swiss-sans'] h3,
+:root[data-font='swiss-sans'] .statement-text {
+  text-transform: none !important;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+:root[data-font='editorial-clean'] {
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'Space Grotesk', system-ui, sans-serif;
+}
+
+:root[data-font='editorial-clean'] h1,
+:root[data-font='editorial-clean'] h2,
+:root[data-font='editorial-clean'] h3 {
+  text-transform: none !important;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+:root[data-font='airy-modern'] {
+  --font-display: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+  --font-mono: 'DM Sans', sans-serif;
+}
+
+:root[data-font='airy-modern'] h1,
+:root[data-font='airy-modern'] h2,
+:root[data-font='airy-modern'] h3,
+:root[data-font='airy-modern'] .statement-text {
+  text-transform: none !important;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   13. STUDIO REFERENCE BOXES (10 1PX RULE | 11 GALLERY | 12 CLOUD)
+   ========================================================================== */
+
+/* 10 1PX RULE (Ref 1): Flat borderless Swiss studio separated by 1px rules */
+:root[data-box='studio-rule'] .hero-slab,
+:root[data-box='studio-rule'] .timeline-details,
+:root[data-box='studio-rule'] .poly-tool-card,
+:root[data-box='studio-rule'] .brutal-card,
+:root[data-box='studio-rule'] .estimate-result-card,
+:root[data-box='studio-rule'] .form-section,
+:root[data-box='studio-rule'] .panel-card,
+:root[data-box='studio-rule'] .workspace-topbar,
+:root[data-box='studio-rule'] .kpi-box,
+:root[data-box='studio-rule'] .three-viewport-shell {
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: none !important;
+  background: var(--surface-solid);
+}
+
+:root[data-box='studio-rule'] .btn-primary,
+:root[data-box='studio-rule'] .btn-secondary {
+  border-width: 1px !important;
+  box-shadow: none !important;
+}
+
+/* 11 GALLERY (Ref 2): Borderless gallery monographs + sleek 999px pill buttons */
+:root[data-box='studio-gallery'] .hero-slab,
+:root[data-box='studio-gallery'] .timeline-details,
+:root[data-box='studio-gallery'] .poly-tool-card,
+:root[data-box='studio-gallery'] .brutal-card,
+:root[data-box='studio-gallery'] .estimate-result-card,
+:root[data-box='studio-gallery'] .form-section,
+:root[data-box='studio-gallery'] .panel-card,
+:root[data-box='studio-gallery'] .workspace-topbar,
+:root[data-box='studio-gallery'] .kpi-box,
+:root[data-box='studio-gallery'] .three-viewport-shell {
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04) !important;
+}
+
+:root[data-box='studio-gallery'] .btn-primary,
+:root[data-box='studio-gallery'] .btn-secondary,
+:root[data-box='studio-gallery'] .rbq-badge,
+:root[data-box='studio-gallery'] .service-tag {
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  border-width: 1px !important;
+}
+
+/* 12 CLOUD (Ref 3): Airy modern 12px cards with soft sky-tinted floating shadow */
+:root[data-box='studio-cloud'] .hero-slab,
+:root[data-box='studio-cloud'] .timeline-details,
+:root[data-box='studio-cloud'] .poly-tool-card,
+:root[data-box='studio-cloud'] .brutal-card,
+:root[data-box='studio-cloud'] .estimate-result-card,
+:root[data-box='studio-cloud'] .form-section,
+:root[data-box='studio-cloud'] .panel-card,
+:root[data-box='studio-cloud'] .workspace-topbar,
+:root[data-box='studio-cloud'] .kpi-box,
+:root[data-box='studio-cloud'] .three-viewport-shell {
+  border-radius: 12px !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: 0 14px 36px rgba(30, 58, 86, 0.08), 0 2px 6px rgba(30, 58, 86, 0.04) !important;
+}
+
+:root[data-box='studio-cloud'] .btn-primary,
+:root[data-box='studio-cloud'] .btn-secondary,
+:root[data-box='studio-cloud'] .brutal-input,
+:root[data-box='studio-cloud'] .brutal-select,
+:root[data-box='studio-cloud'] .brutal-textarea,
+:root[data-box='studio-cloud'] .mt-input,
+:root[data-box='studio-cloud'] .mt-select,
+:root[data-box='studio-cloud'] .pill-option {
+  border-radius: 8px !important;
+  border-width: 1px !important;
+  box-shadow: 0 4px 12px rgba(30, 58, 86, 0.08) !important;
+}
+
+/* ==========================================================================
+   14. LAB MATRIX COLUMN 4 (ARCH // REFS + 1-CLICK PRESET BUTTONS)
+   ========================================================================== */
+.lab-col-head.col-family,
+.lab-col-cell.col-family {
+  border-right: 2px solid rgba(255, 255, 255, 0.28);
+}
+
+.lab-col-head.col-studio {
+  color: #f8fafc;
+  background: rgba(248, 250, 252, 0.11);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lab-col-cell.col-studio {
+  background: rgba(248, 250, 252, 0.04);
+}
+
+.ref-preset-btn {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.56rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+}
+
+.ref-preset-btn:hover {
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  border-color: var(--accent-primary);
+}
+
+/* Keep buttons crisp & compact across all 4 columns */
+.lab-col-cell {
+  gap: 3px;
+  padding: 4px 7px;
+}
+
+.lab-col-cell button {
+  font-size: 0.57rem;
+  padding: 3px 6px;
+}
+
+@media (max-width: 900px) {
+  :root[data-layout='swiss-grid'] .manifesto-grid,
+  :root[data-layout='swiss-grid'] .timeline-row,
+  :root[data-layout='monograph'] .hero-top-grid,
+  :root[data-layout='monograph'] .featured-grid,
+  :root[data-layout='modernist'] .featured-card {
+    grid-template-columns: 1fr;
+  }
+  :root[data-layout='monograph'] .featured-card:first-child {
+    grid-column: span 1;
+  }
+}
+
+
+/* ==========================================================================
+   15. ESTIMATOR ITEMIZED QUANTITY TAKEOFF BREAKDOWN
+   ========================================================================== */
+.takeoff-breakdown {
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 14px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.takeoff-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.84rem;
+}
+
+.takeoff-row span {
+  color: var(--text-secondary);
+}
+
+.takeoff-row strong {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   16. TRIANGULAR-GRID MONTREAL SVG MAP + CINEMATIC PHOTO SHOWCASE
+   ========================================================================== */
+.montreal-map-section {
+  max-width: 1420px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 28px 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+}
+
+.montreal-map-section .map-header-strip {
+  border: 2px solid var(--border-hard);
+  box-shadow: var(--shadow-brutal);
+  padding: 18px 24px;
+}
+
+.map-header-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.map-meta-pill {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 5px 10px;
+  border: 1px solid var(--border-hard);
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
+/* Layout 01: SPLIT DOCK (default 60/40) */
+.map-layout-split .map-stage-grid {
+  display: grid;
+  grid-template-columns: 1.38fr 0.92fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* Layout 02: FULL STAGE */
+.map-layout-stage .map-stage-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+/* Layout 03: INDEX RAIL (3-column architectural workbench) */
+.map-layout-rail .map-stage-grid {
+  display: grid;
+  grid-template-columns: 260px 1.15fr 0.9fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* Layout 04: GALLERY TOP (Wide photo carousel on top, map selector underneath) */
+.map-layout-top .map-stage-grid {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 20px;
+}
+
+.map-layout-top .project-showcase-panel {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.map-layout-top .showcase-filmstrip {
+  grid-column: span 2;
+}
+
+.map-layout-top .montreal-svg {
+  max-height: 410px;
+}
+
+/* Map Index Rail */
+.map-index-rail {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.map-rail-heading {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--accent-primary);
+  border-bottom: 2px solid var(--border-subtle);
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+}
+
+.map-index-item {
+  width: 100%;
+  text-align: left;
+  background: var(--surface-input);
+  border: 1px solid var(--border-subtle);
+  padding: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+}
+
+.map-index-item:hover,
+.map-index-item.active {
+  border-color: var(--accent-primary);
+  background: var(--accent-soft);
+}
+
+.map-index-item .idx-code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 6px;
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+}
+
+.map-index-item .idx-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.map-index-item .idx-text strong {
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+
+.map-index-item .idx-text span {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-secondary);
+}
+
+/* SVG Map Container */
+.svg-map-shell {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+}
+
+.svg-map-hud-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--accent-primary);
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 8px;
+}
+
+.montreal-svg {
+  width: 100%;
+  height: auto;
+  min-height: 430px;
+  display: block;
+  border: 1px solid var(--border-subtle);
+}
+
+.map-vertex-pin {
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.map-vertex-pin:hover,
+.map-vertex-pin.active {
+  filter: drop-shadow(0 0 10px var(--accent-glow));
+}
+
+.map-bottom-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.map-proj-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  background: var(--surface-input);
+  border: 1px solid var(--border-hard);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.map-proj-pill:hover {
+  border-color: var(--accent-primary);
+  background: var(--accent-soft);
+}
+
+.map-proj-pill.active {
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  border-color: var(--accent-primary);
+}
+
+/* Cinematic Project Photo Showcase Panel */
+.project-showcase-panel {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.showcase-hero-stage {
+  position: relative;
+  height: 300px;
+  background: var(--bg-concrete-2);
+  border: 2px solid var(--border-hard);
+  overflow: hidden;
+}
+
+.showcase-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+  transition: transform 0.35s ease;
+}
+
+.showcase-hero-img:hover {
+  transform: scale(1.03);
+}
+
+.showcase-stage-controls {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.showcase-counter {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  background: rgba(8, 12, 18, 0.85);
+  color: #f8fafc;
+  border: 1px solid var(--accent-primary);
+}
+
+.showcase-nav-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.stage-ctrl-btn {
+  background: rgba(8, 12, 18, 0.85);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.stage-ctrl-btn:hover {
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  border-color: var(--accent-primary);
+}
+
+.showcase-filmstrip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.filmstrip-thumb {
+  width: 78px;
+  height: 54px;
+  padding: 0;
+  border: 2px solid var(--border-subtle);
+  background: var(--bg-concrete-2);
+  cursor: pointer;
+  overflow: hidden;
+  flex-shrink: 0;
+  opacity: 0.65;
+  transition: all 0.15s ease;
+}
+
+.filmstrip-thumb.active,
+.filmstrip-thumb:hover {
+  opacity: 1;
+  border-color: var(--accent-primary);
+}
+
+.filmstrip-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.showcase-dossier {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.showcase-meta-line {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--accent-primary);
+  letter-spacing: 0.1em;
+}
+
+.showcase-dossier h3 {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.showcase-dossier p {
+  margin: 0 0 8px 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+/* Cinematic Fullscreen Lightbox */
+.lightbox-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.lightbox-main-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(8, 12, 18, 0.85);
+  color: #ffffff;
+  border: 2px solid var(--accent-primary);
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 800;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+
+.lightbox-arrow.left { left: 16px; }
+.lightbox-arrow.right { right: 16px; }
+
+.lightbox-strip {
+  justify-content: center;
+}
+
+/* ==========================================================================
+   17. DEDICATED MAP LAB SECTION INSIDE DESIGN LAB DOCK
+   ========================================================================== */
+.lab-map-section {
+  border-top: 2px solid rgba(56, 189, 248, 0.45);
+  background: rgba(14, 165, 233, 0.08);
+}
+
+.lab-map-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  flex-wrap: nowrap;
+}
+
+.lab-map-row .lab-row-label {
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 3px 8px 3px 2px;
+  color: #38bdf8;
+}
+
+.lab-map-sublabel {
+  margin-left: 12px;
+  border-left: 2px solid rgba(255, 255, 255, 0.28);
+  padding-left: 10px !important;
+}
+
+.lab-map-buttons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lab-map-buttons button {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #e2e8f0;
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-size: 0.58rem;
+  font-weight: 800;
+  padding: 3px 7px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.lab-map-buttons button.active {
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  border-color: var(--accent-primary);
+}
+
+@media (max-width: 1024px) {
+  .map-layout-split .map-stage-grid,
+  .map-layout-rail .map-stage-grid,
+  .map-layout-top .project-showcase-panel {
+    grid-template-columns: 1fr;
+  }
+  .map-layout-top .showcase-filmstrip {
+    grid-column: span 1;
+  }
+}
+
+
+/* ==========================================================================
+   18. MONOLITH SVG LOGO STYLING & LOGO LAB ROW
+   ========================================================================== */
+.brand-mark-svg {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: none;
+  background: transparent;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.brand:hover .brand-mark-svg,
+.rail-brand:hover .brand-mark-svg {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 8px var(--accent-glow));
+}
+
+.monolith-logo-svg {
+  display: block;
+}
+
+.footer-logo-invert {
+  display: inline-grid;
+  place-items: center;
+  --text-primary: #ffffff;
+  --surface-solid: #0c1016;
+}
+
+.lab-logo-section {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(250, 204, 21, 0.06);
+}
+
+.lab-logo-section .lab-row-label {
+  color: #facc15;
+}
